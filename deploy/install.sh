@@ -12,10 +12,10 @@ REPO="${CC_DESK_TUNNEL_REPO:-itisvincent/cc-tunnel-releases}"
 TARGET="${CC_DESK_TUNNEL_DIR:-/opt/cc-desk-tunnel}"
 TEMP=''
 trap '[[ -z "$TEMP" ]] || rm -rf -- "$TEMP"' EXIT
-# What it says is in Chinese, or in English where CC_DESK_TUNNEL_LANG=en asks for it, as with manage.sh: also in the
+# What it says is in English, or in Chinese where CC_DESK_TUNNEL_LANG=zh asks for it, as with manage.sh: also in the
 # language an installation here was set up in.
 script_lang="${CC_DESK_TUNNEL_LANG:-$(sed -n "s/^SCRIPT_LANG='\(.*\)'$/\1/p" "${PROXY_DEPLOY_CONFIG:-$TARGET/.local/docker.env}" 2>/dev/null || true)}"
-case "$script_lang" in en* | EN*) english=1 ;; *) english='' ;; esac
+case "$script_lang" in zh* | ZH*) english='' ;; *) english=1 ;; esac
 # say CHINESE ENGLISH: the line in the language chosen.
 say() { if [[ -n "$english" ]]; then printf '%s\n' "$2"; else printf '%s\n' "$1"; fi; }
 fail() { say "错误：$1" "Error: $2" >&2; exit 1; }
