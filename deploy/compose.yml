@@ -17,3 +17,21 @@ services:
       options:
         max-size: "10m"
         max-file: "3"
+  vps-browser:
+    profiles:
+      - browser
+    image: ${VPS_BROWSER_IMAGE:-lscr.io/linuxserver/chromium:latest}
+    restart: unless-stopped
+    shm_size: "1gb"
+    environment:
+      PUID: "1000"
+      PGID: "1000"
+      TZ: "${VPS_BROWSER_TZ:-America/Los_Angeles}"
+      CHROME_CLI: "--proxy-server=http://proxy:${VPS_BROWSER_PROXY_PORT:-8788} --proxy-bypass-list=localhost,127.0.0.1,[::1] --force-webrtc-ip-handling-policy=disable_non_proxied_udp ${VPS_BROWSER_START_URL:-about:blank}"
+    volumes:
+      - "${DATA_DIR:?Specify the initialized data directory in .env}/vps-browser:/config:Z"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
